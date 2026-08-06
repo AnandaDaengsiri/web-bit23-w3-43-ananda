@@ -1,160 +1,169 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>รายการจองห้องพัก</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family:Arial, Helvetica, sans-serif;
-        }
+<title>ระบบจัดการการจองห้องพัก</title>
 
-        body{
-            background:#f4f6f9;
-            padding:40px;
-        }
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 
-        .container{
-            max-width:1200px;
-            margin:auto;
-        }
+<style>
 
-        h1{
-            text-align:center;
-            margin-bottom:30px;
-            color:#2c3e50;
-        }
+body{
+    background:#eef2f7;
+}
 
-        table{
-            width:100%;
-            border-collapse:collapse;
-            background:#fff;
-            border-radius:10px;
-            overflow:hidden;
-            box-shadow:0 5px 15px rgba(0,0,0,.15);
-        }
+.header{
+    background:linear-gradient(90deg,#0d6efd,#4dabf7);
+    color:white;
+    padding:20px;
+    margin-bottom:30px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
 
-        thead{
-            background:#3498db;
-            color:white;
-        }
+.card{
+    border:none;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,.1);
+}
 
-        thead th{
-            padding:15px;
-        }
+.table th{
+    background:#0d6efd;
+    color:white;
+    text-align:center;
+}
 
-        tbody td{
-            padding:15px;
-            text-align:center;
-            border-bottom:1px solid #eee;
-        }
+.table td{
+    vertical-align:middle;
+    text-align:center;
+}
 
-        tbody tr:hover{
-            background:#f8f9fa;
-            transition:.3s;
-        }
+.table img{
+    width:140px;
+    height:90px;
+    object-fit:cover;
+    border-radius:10px;
+}
 
-        img{
-            width:150px;
-            height:100px;
-            object-fit:cover;
-            border-radius:10px;
-            box-shadow:0 3px 8px rgba(0,0,0,.2);
-        }
+.btn{
+    border-radius:10px;
+}
 
-        .badge{
-            background:#27ae60;
-            color:white;
-            padding:5px 12px;
-            border-radius:20px;
-            font-size:14px;
-        }
-
-        @media(max-width:768px){
-
-            body{
-                padding:15px;
-            }
-
-            table{
-                font-size:13px;
-            }
-
-            img{
-                width:100px;
-                height:70px;
-            }
-
-        }
-
-    </style>
+</style>
 
 </head>
-<body>
 
-<a href="room.php">หน้าroom</a>
+<body>
 
 <?php
 
 include "action/connect.php";
 
-$sql = "SELECT * FROM orders";
-$result = mysqli_query($con,$sql);
+$sql="SELECT * FROM orders";
+
+$result=mysqli_query($con,$sql);
 
 ?>
 
+<div class="header">
+
+<div class="container d-flex justify-content-between align-items-center">
+
+<div>
+<h2>🏨 ระบบจองห้องพัก</h2>
+<p class="mb-0">รายการผู้เข้าพักทั้งหมด</p>
+</div>
+
+<a href="manage_order.php" class="btn btn-light fw-bold">
+⚙ จัดการข้อมูล
+</a>
+
+</div>
+
+</div>
+
 <div class="container">
 
-<h1>🏨 รายการจองห้องพัก</h1>
+<div class="card">
 
-<table>
+<div class="card-body">
 
-    <thead>
-        <tr>
-            <th>รหัสรายการ</th>
-            <th>ชื่อผู้เข้าพัก</th>
-            <th>ชำระเงิน</th>
-            <th>ประเภทห้อง</th>
-            <th>เลขห้อง</th>
-            <th>รูปภาพ</th>
-        </tr>
-    </thead>
+<table class="table table-hover table-bordered">
 
-    <tbody>
+<thead>
 
-    <?php foreach($result as $order){ ?>
+<tr>
 
-        <tr>
+<th>รหัสรายการ</th>
 
-            <td><?= $order["order_id"] ?></td>
+<th>ชื่อผู้เข้าพัก</th>
 
-            <td><?= $order["name"] ?></td>
+<th>การชำระเงิน</th>
 
-            <td>
-                <span class="badge">
-                    <?= $order["payment"] ?>
-                </span>
-            </td>
+<th>ประเภทห้อง</th>
 
-            <td><?= $order["usage_type"] ?></td>
+<th>ห้องพัก</th>
 
-            <td><?= $order["room_id"] ?></td>
+<th>รูปภาพ</th>
 
-            <td>
-                <img src="<?= $order["image"] ?>">
-            </td>
+</tr>
 
-        </tr>
+</thead>
 
-    <?php } ?>
+<tbody>
 
-    </tbody>
+<?php
+foreach($result as $order){
+?>
+
+<tr>
+
+<td><?= $order["order_id"] ?></td>
+
+<td><?= $order["name"] ?></td>
+
+<td>
+
+<?php
+
+if($order["payment"]=="ชำระแล้ว"){
+
+echo '<span class="badge bg-success">ชำระแล้ว</span>';
+
+}else{
+
+echo '<span class="badge bg-warning text-dark">'.$order["payment"].'</span>';
+
+}
+
+?>
+
+</td>
+
+<td><?= $order["usage_type"] ?></td>
+
+<td><?= $order["room_id"] ?></td>
+
+<td>
+
+<img src="<?= $order["image"] ?>">
+
+</td>
+
+</tr>
+
+<?php
+}
+?>
+
+</tbody>
 
 </table>
+
+</div>
+
+</div>
 
 </div>
 
