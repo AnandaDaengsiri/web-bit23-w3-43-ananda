@@ -11,6 +11,7 @@
 <style>
 
 body{
+
     background:#eef2f7;
 }
 
@@ -166,6 +167,15 @@ echo '<span class="badge bg-warning text-dark">'.$order["payment"].'</span>';
 </div>
 
 </div>
+
+<!-- ส่วนเนื้อหาหลัก -->
+    <main style="flex: 1; padding: 20px;">
+        <h1>ยินดีต้อนรับสู่เว็บไซต์</h1>
+        <p>นี่คือเนื้อหาหลักของหน้าเว็บ...</p>
+    </main>
+
+    <!-- ดึงไฟล์ Footer มาแสดงผลตรงนี้ -->
+    <?php include 'footer.php'; ?>
 
 </body>
 </html>
